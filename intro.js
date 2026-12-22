@@ -258,7 +258,7 @@
       original.replaceWith(...original.childNodes);
       typing.remove();
       await present(tags,'My research in four keywords',205);
-      await present(social,'You can find me here',165);
+      await present(social,'You can also find me here',165);
       if(done) return;
       clearTimeout(guard);
       group.before(ask);
