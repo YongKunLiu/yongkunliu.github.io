@@ -137,21 +137,155 @@ summary:hover .title { color: var(--blue) }
 details > p { max-width: none; margin: 14px 0 0; line-height: 1.75; padding-right: 32px }
 details ul { margin: 6px 0 0; padding-left: 1.3em }
 
-/* Small screens */
+/* ========================================
+   Small Screens
+   ======================================== */
+
 @media (max-width: 760px) {
-  body { font-size: 1.0625rem }
-  .wrap { padding: 30px 20px }
-  .profile { display: block }
-  .profile img { float: left; width: 76px; height: 76px; margin: 0 16px 14px 0 }
-  .name-row { font-size: clamp(1.42rem, 5.6vw, 1.9rem); gap: 3px 10px; padding-top: 5px }
-  .name-row [lang="zh-CN"], .pronunciation { font-size: 1rem }
-  .position { clear: both; padding-top: 6px; margin-bottom: 14px }
-  .research-tags { gap: 6px }
-  .research-tags li { padding: 5px 10px }
-  .social { gap: 4px 16px }
-  article { padding: 20px 0 }
-  .title { font-size: 1.1rem }
-  section { margin-top: 28px; padding-top: 22px }
+
+  /* General Layout */
+
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .wrap {
+    padding: 28px 20px;
+  }
+
+  /* Profile */
+
+  .profile {
+    display: block;
+  }
+
+  .profile img {
+    float: left;
+    width: 90px;
+    height: 90px;
+    margin: 0 16px 16px 0;
+  }
+
+  /* English Name */
+
+  .name-row {
+    font-size: clamp(1.5rem, 5.8vw, 1.9rem);
+    gap: 3px 8px;
+    padding-top: 5px;
+  }
+
+  /* Chinese Name */
+
+  .name-row [lang="zh-CN"] {
+    font-size: 1.0625rem;
+  }
+
+  /* Pronunciation */
+
+  .pronunciation {
+    font-size: 1rem;
+    margin: 5px 0 10px;
+  }
+
+  /* Self-introduction */
+
+  .bio {
+    clear: both;
+    padding-top: 4px;
+    text-align: left;
+    line-height: 1.65;
+  }
+
+  /* Keywords */
+
+  .research-tags {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .research-tags li {
+    padding: 5px 11px;
+    font-size: .85rem;
+  }
+
+  /* Social Links */
+
+  .social {
+    gap: 4px 16px;
+    margin-top: 12px;
+  }
+
+  .social a {
+    font-size: .925rem;
+  }
+
+  /* Sections */
+
+  section {
+    margin-top: 30px;
+    padding-top: 24px;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+  }
+
+  .group {
+    font-size: 1.15rem;
+    margin-top: 22px;
+  }
+
+  /* Research Papers */
+
+  article {
+    padding: 20px 0;
+  }
+
+  .title {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .meta {
+    font-size: 1rem;
+  }
+
+  .status {
+    font-size: .825rem;
+    padding: 3px 8px;
+  }
+
+  /* Abstract */
+
+  details > p {
+    font-size: 1.0625rem;
+    text-align: left;
+    padding-right: 0;
+    line-height: 1.7;
+  }
+
+  /* Contact */
+
+  .contact-info {
+    gap: 8px;
+  }
+
+  .contact-item {
+    font-size: 1.0625rem;
+    align-items: flex-start;
+  }
+
+  .contact-item svg {
+    margin-top: 4px;
+  }
+
+  /* Footer */
+
+  footer {
+    font-size: .9rem;
+    padding: 20px;
+  }
+
 }
 
 /* Paper title hover animation */
@@ -221,6 +355,90 @@ details[open] summary::after {
 
   details::details-content {
     transition: none !important;
+  }
+
+}
+
+/* ========================================
+   Contact
+   ======================================== */
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #233041;
+}
+
+/* Contact Icons */
+
+.contact-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #245985;
+  transition: transform .25s ease;
+}
+
+/* Email Link */
+
+.email-link {
+  color: #245985;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.email-link:hover {
+  color: #3973a5;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.email-link:hover svg {
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+  .contact-info {
+    gap: 8px;
+  }
+
+  .contact-item {
+    font-size: 1.0625rem;
+    align-items: flex-start;
+  }
+
+  .contact-item svg {
+    margin-top: 4px;
+  }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .email-link,
+  .contact-item svg {
+    transition: none;
+  }
+
+  .email-link:hover svg {
+    transform: none;
   }
 
 }
