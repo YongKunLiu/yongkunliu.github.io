@@ -1,0 +1,38 @@
+/* Change colours here */
+:root {
+  --bg:#ffffff; --text:#2f3540; --muted:#646e7c; --line:#dfe6ee;
+  --heading:#4f6b85; --link:#4a6f91;
+  --tag-text:#3f627f; --tag-bg:#e7eef5;
+}
+* { box-sizing:border-box; }
+html { font-size:20px; }
+body { margin:0; background:var(--bg); color:var(--text); font:1rem/1.65 "Source Sans 3", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color:var(--link); text-underline-offset:.2em; }
+.wrap { max-width:1100px; margin:0 auto; padding:64px 40px 24px; }
+h1, h2 { color:var(--heading); line-height:1.25; font-weight:600; }
+h1 { font-size:2.5rem; margin:0 0 16px; }
+h2 { font-size:1.6rem; margin:0 0 16px; }
+.cn { font-size:1.8rem; font-weight:500; margin-left:10px; white-space:nowrap; }
+.intro { display:flex; gap:56px; align-items:flex-start; }
+.intro img { width:260px; height:260px; object-fit:cover; border-radius:50%; flex-shrink:0; border:6px solid var(--tag-bg); }
+.intro p { margin:0 0 .8em; }
+.social { display:flex; flex-wrap:wrap; gap:24px; }
+section { border-top:1px solid var(--line); margin-top:48px; padding-top:32px; }
+.group { font-size:1.1rem; color:var(--muted); margin:28px 0 4px; }
+article { padding:14px 0; }
+summary { cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+.title { display:block; font-weight:600; font-size:1.1rem; line-height:1.4; }
+.title::after { content:" \25B8"; color:var(--muted); }
+details[open] .title::after { content:" \25BE"; }
+.status { display:inline-block; margin:6px 0 2px; padding:2px 12px; border-radius:4px; background:var(--tag-bg); color:var(--tag-text); font-size:.9rem; font-weight:600; }
+.meta { display:block; color:var(--muted); }
+.label { font-weight:600; margin-bottom:0; }
+.plinks { margin:6px 0 0; }
+footer { text-align:center; color:var(--muted); font-size:.85rem; padding:24px; }
+@media (max-width:760px) {
+  html { font-size:18px; }
+  .wrap { padding:32px 22px; }
+  .intro { flex-direction:column; align-items:center; gap:24px; }
+  .intro img { width:200px; height:200px; }
+}
