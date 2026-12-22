@@ -235,3 +235,225 @@ footer { text-align:center; padding:24px }
     padding-right: 28px;
   }
 }
+
+/* ========================================
+   Refined Academic Profile
+   ======================================== */
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 44px 24px;
+}
+
+
+/* Profile Layout */
+
+.intro {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 36px;
+  align-items: start;
+}
+
+
+/* Profile Photo */
+
+.intro img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 2px solid #edf2f7;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+
+/* Right-side Content */
+
+.intro > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+
+
+/* English Name */
+
+.intro h1 {
+  font-size: 2.4rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: #1e3954;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* Chinese Name and Pronunciation */
+
+.pronunciation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #64748b;
+  margin: 5px 0 8px;
+  padding: 0;
+}
+
+
+/* Academic Position */
+
+.intro .position {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #245985;
+  line-height: 1.5;
+  text-align: left;
+  margin: 0 0 20px;
+}
+
+
+/* Research Interests */
+
+.intro p {
+  width: 100%;
+  text-align: left;
+  margin: 0 0 10px;
+  padding: 0;
+  line-height: 1.65;
+}
+
+.intro strong {
+  font-weight: 600;
+  color: #293e53;
+}
+
+
+/* Social Links */
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px 22px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #245985;
+  text-decoration: none;
+}
+
+.social svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 6px;
+  background: #edf4fa;
+}
+
+.social a:hover {
+  text-decoration: underline;
+}
+
+
+/* Mobile Layout */
+
+@media (max-width: 760px) {
+
+  .wrap {
+    padding: 32px 22px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .intro img {
+    width: 150px;
+    height: 150px;
+    margin-top: 0;
+  }
+
+  .intro > div {
+    width: 100%;
+    align-items: center;
+  }
+
+  .intro h1 {
+    font-size: 2.1rem;
+    text-align: center;
+  }
+
+  .pronunciation {
+    justify-content: center;
+  }
+
+  .intro .position {
+    text-align: center;
+    font-size: 1.05rem;
+  }
+
+  .intro p {
+    text-align: left;
+  }
+
+  .social {
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 22px;
+  row-gap: 8px;
+  width: 100%;
+  margin: 4px 0 10px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.interests strong {
+  color: #293e53;
+  font-weight: 600;
+}
+
+.interests span {
+  color: #374151;
+}
+
+@media (max-width: 600px) {
+
+  .interests {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  .interests span {
+    margin-bottom: 10px;
+  }
+
+}
