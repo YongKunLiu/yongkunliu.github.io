@@ -1,0 +1,213 @@
+/* Load at the end of body in place of the old IntersectionObserver. */
+(() => {
+  function start() {
+    const $ = s => document.querySelector(s);
+    const all = s => Array.from(document.querySelectorAll(s));
+    const profile = $('.profile'), bio = $('.profile .bio'), research = $('#research');
+    const tags = $('.research-tags'), social = $('.social');
+    const papers = all('#research article'), group = $('#research .group');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (!profile || !bio || !research || !tags || !social || !papers.length || !group ||
+        !Element.prototype.animate || motion.matches || location.hash || window.scrollY > 50 ||
+        document.body.classList.contains('yk-tour')) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      .yk-ready .profile :is(.name-row,.pronunciation,.bio,.social,.research-tags,.research-tags li,img),
+      .yk-ready #research :is(h2,.group,article) { animation:none!important }
+      .yk-tour .yk-wait { visibility:hidden!important }
+      .yk-tour .yk-off, .yk-tour #research.yk-off { display:none!important }
+      .yk-tour .profile .bio, .yk-tour .yk-typed {
+        white-space: normal; overflow-wrap: anywhere; height:auto; max-height:none; overflow:visible;
+      }
+      .yk-tour .yk-typed, .yk-tour .yk-written, .yk-tour .yk-rest {display:inline}
+      .yk-tour .yk-caret {
+        display:inline-block; width:0; height:1em; vertical-align:-.14em;
+        box-shadow:1px 0 0 1px #3973a5; pointer-events:none;
+      }
+      .yk-tour .yk-rest { visibility:hidden }
+      .yk-tour .yk-cue { color:#44627c; font-size:1.04rem; margin:0;
+        padding-top:14px; line-height:1.45; overflow:hidden }
+      .yk-cue i { display:inline-block; width:4px; height:4px; margin-left:4px;
+        border-radius:50%; background:#47799f; animation:yk-dot .96s ease-in-out infinite }
+      .yk-cue i:nth-child(2) { animation-delay:.16s }
+      .yk-cue i:nth-child(3) { animation-delay:.32s }
+      @keyframes yk-dot { 0%,65%,100% {opacity:.35} 32% {opacity:1;transform:translateY(-3px)} }
+      .yk-tour button { font:inherit; cursor:pointer; color:#245985 }
+      .yk-tour button:focus-visible { outline:2px solid #3475ad;outline-offset:4px }
+      .yk-tour .yk-skip { position:fixed; right:16px; bottom:16px; z-index:20;
+        padding:9px 16px; font-size:.94rem; background:#fff; border:1px solid #cadbe8;
+        border-radius:24px; box-shadow:0 2px 12px #19395212 }
+      .yk-question { border-left:3px solid #94b5cf; padding:4px 0 5px 20px; margin:0 0 78px }
+      .yk-question p {font-size:1.22rem; color:#193952; margin:0 0 14px; line-height:1.4}
+      .yk-answers {display:flex;flex-wrap:wrap;gap:10px}
+      .yk-answers button { padding:8px 19px; min-height:44px; border:1px solid #b6ccde;
+        border-radius:9px; background:#f4f8fc; transition:background .2s,color .2s }
+      .yk-tour button:hover { color:white; background:#245985 }
+      .yk-tour .yk-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      @media print {
+        .yk-tour .yk-off,.yk-tour #research.yk-off {display:block!important}
+        .yk-tour .yk-wait {visibility:visible!important}
+        .yk-skip,.yk-question,.yk-cue,.yk-typed {display:none!important}
+        .yk-tour .yk-sr {position:static;width:auto;height:auto;clip-path:none}
+      }
+    `;
+    document.head.append(style);
+    const make = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const skip = make('button','yk-skip','Skip to full page ↓');
+    const ask = make('div','yk-question');
+    const question = make('p','','Curious what I’m working on?');
+    question.id = 'yk-question';
+    ask.setAttribute('role','group');
+    ask.setAttribute('aria-labelledby',question.id);
+    const answers = make('div','yk-answers');
+    answers.append(make('button','','Yes'),make('button','','Do I have a choice?'));
+    ask.append(question,answers);
+    const original = make('span','yk-sr');
+    const copy = bio.textContent.trim();
+    const typing = make('span','yk-typed');
+    typing.setAttribute('aria-hidden','true');
+    const typed = make('span','yk-written'), rest = make('span','yk-rest',copy);
+    typing.append(typed,make('span','yk-caret'),rest);
+    const tail = all('#teaching, #contact, footer');
+    const effects = new Set();
+    let guard;
+    let done = false, picked = false, cue;
+    function finish(focus=false) {
+      if (done) return;
+      done = true;
+      clearTimeout(guard);
+      for (const effect of effects) effect.cancel();
+      if (original.parentNode) original.replaceWith(...original.childNodes);
+      typing.remove();
+      cue?.remove();
+      ask.remove();
+      skip.remove();
+      all('.yk-wait,.yk-off').forEach(el=>el.classList.remove('yk-wait','yk-off'));
+      document.body.classList.remove('yk-tour');
+
+      document.removeEventListener('keydown',escape);
+      window.removeEventListener('hashchange',finishOnChange);
+      window.removeEventListener('beforeprint',finishOnChange);
+      motion.removeEventListener?.('change',finishOnChange);
+      if (focus) ($("summary") || group).focus();
+    }
+    function escape(e) { if(e.key==='Escape') finish(true) }
+    function finishOnChange() {finish()}
+    const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+    function play(el,frames,duration,delay=0) {
+      if(done) return;
+      const anim=el.animate(frames,{duration,delay,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});
+      effects.add(anim);
+      anim.onfinish = ()=>effects.delete(anim);
+    }
+    function show(el,delay=0,duration=480) {
+      if(done || !el) return;
+      el.classList.remove('yk-wait','yk-off');
+      play(el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],duration,delay);
+    }
+    async function present(block, label, step) {
+      if(done) return;
+      cue = make('p','yk-cue',label);
+      cue.setAttribute('aria-hidden','true');
+      for(let i=0;i<3;i++) cue.append(document.createElement('i'));
+      block.before(cue);
+      show(cue);
+      await pause(450);
+      if(done) return;
+      block.classList.remove('yk-wait');
+      Array.from(block.children).forEach((el,i)=>show(el,i*step,420));
+      const lastItemEnd = Math.max(0, block.children.length - 1) * step + 420;
+      await pause(lastItemEnd + 3000);
+      if(done) return;
+      play(cue,[{opacity:1,height:cue.offsetHeight+'px'},{opacity:0,height:'0px',paddingTop:'0px'}],550);
+      await pause(550);
+      if (!done) cue.remove();
+    }
+    async function reveal(playReply) {
+      if(done || picked) return;
+      picked=true;
+      const focus = ask.contains(document.activeElement);
+      if (playReply) {
+        answers.remove();
+        question.textContent = 'Not really...';
+        if (focus) {
+          question.setAttribute('tabindex','-1');
+          question.focus({preventScroll:true});
+        }
+        show(question,0,240);
+        await pause(1240);
+        if(done) return;
+        play(ask,[{opacity:1},{opacity:0}],180);
+        await pause(180);
+        if(done) return;
+      }
+      ask.remove();
+      show(group);
+      if(focus) {
+        group.setAttribute('tabindex','-1');
+        group.focus({preventScroll:true});
+      }
+      for(const paper of papers) {
+        await pause(230);
+        if(done) return;
+        show(paper,0,580);
+      }
+      await pause(520);
+      for(const section of tail) {
+        if(done) return;
+        show(section);
+        await pause(200);
+      }
+      await pause(360);
+      finish();
+    }
+    async function run() {
+      skip.onclick=()=>finish(true);
+      answers.onclick=e=>{const button=e.target.closest('button'); if(button) reveal(button===answers.children[1]).catch(finishOnChange)};
+      document.addEventListener('keydown',escape);
+      window.addEventListener('hashchange',finishOnChange);
+      window.addEventListener('beforeprint',finishOnChange);
+      motion.addEventListener?.('change',finishOnChange);
+      document.body.classList.add('yk-tour','yk-ready');
+      document.body.prepend(skip);
+      for(const el of [research,group,...papers,...tail]) el.classList.add('yk-off');
+      for(const el of [tags,social]) el.classList.add('yk-wait');
+      original.append(...bio.childNodes);
+      bio.append(original,typing);
+      show($('.profile img'),0,600);
+      show($('.name-row'),50);
+      show($('.pronunciation'),140);
+      guard=setTimeout(finishOnChange, 24000);
+      await pause(350);
+      if(done) return;
+      const t0 = performance.now();
+      const duration = Math.min(7500,Math.max(2400,copy.length*30));
+      for(let step=0; !done && step*20<=duration; step++) {
+        const n=Math.min(copy.length,Math.floor(copy.length*Math.max(step*20,performance.now()-t0)/duration));
+        typed.textContent=copy.slice(0,n);
+        rest.textContent=copy.slice(n);
+        if(n===copy.length) break;
+        await pause(20);
+      }
+      if(done) return;
+      original.replaceWith(...original.childNodes);
+      typing.remove();
+      await present(tags,'My research in four keywords',205);
+      await present(social,'You can find me here',165);
+      if(done) return;
+      clearTimeout(guard);
+      group.before(ask);
+      show(research);
+      show(ask,140);
+    }
+    run().catch(finishOnChange);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
