@@ -45,3 +45,193 @@ footer { text-align:center; padding:24px }
   .social { gap:4px 16px }
   section { margin-top:30px; padding-top:24px }
 }
+/* ========================================
+   Research — Minimal Academic Style
+   ======================================== */
+
+#research h2 {
+  margin-bottom: 32px;
+}
+
+#research .group {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0 0 4px;
+}
+
+
+/* Individual Papers */
+
+#research article {
+  padding: 30px 0;
+  margin: 0;
+}
+
+#research article + article {
+  border-top: 1px solid #e8edf2;
+}
+
+
+/* Paper Summary */
+
+#research summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  padding-right: 36px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#research summary::-webkit-details-marker {
+  display: none;
+}
+
+
+/* Paper Titles */
+
+#research .title {
+  display: block;
+  font-size: 1.18rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #243b53;
+  letter-spacing: -.01em;
+  transition: color .2s ease;
+}
+
+#research summary:hover .title {
+  color: #3973a5;
+}
+
+#research .title::after {
+  content: none;
+}
+
+
+/* Expand and Collapse Icons */
+
+#research summary::after {
+  content: "+";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #8498ab;
+  transition: color .2s ease;
+}
+
+#research summary:hover::after {
+  color: #3973a5;
+}
+
+#research details[open] summary::after {
+  content: "−";
+}
+
+
+/* Coauthors */
+
+#research .meta {
+  order: 2;
+  display: block;
+  margin-top: 7px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+
+/* Journal and Review Status */
+
+#research .paper-status {
+  order: 3;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#research .status {
+  order: 3;
+  display: inline-block;
+  margin: 10px 0 0;
+  padding: 3px 10px;
+  border-radius: 5px;
+  background: #edf4fa;
+  color: #37658e;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#research .paper-status .status {
+  order: 0;
+  margin: 0;
+}
+
+#research .journal {
+  font-size: .98rem;
+  font-weight: 400;
+  font-style: italic;
+  color: #526a82;
+}
+
+
+/* Abstract */
+
+#research details > p {
+  margin-top: 20px;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: #475569;
+  max-width: 82ch;
+}
+
+#research details > .label {
+  margin-top: 22px;
+  font-weight: 600;
+  color: #334b63;
+}
+
+#research ul {
+  font-size: .98rem;
+  line-height: 1.8;
+  color: #526274;
+}
+
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+  #research article {
+    padding: 24px 0;
+  }
+
+  #research .title {
+    font-size: 1.1rem;
+  }
+
+  #research .meta {
+    font-size: .95rem;
+  }
+
+  #research .journal {
+    font-size: .92rem;
+  }
+
+  #research .paper-status {
+    gap: 8px;
+  }
+
+  #research summary {
+    padding-right: 28px;
+  }
+}
