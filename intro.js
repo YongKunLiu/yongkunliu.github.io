@@ -38,7 +38,7 @@
       .yk-tour .yk-skip { position:fixed; right:16px; bottom:16px; z-index:20;
         padding:9px 16px; font-size:.94rem; background:#fff; border:1px solid #cadbe8;
         border-radius:24px; box-shadow:0 2px 12px #19395212 }
-      .yk-question { border-left:3px solid #94b5cf; padding:4px 0 5px 20px; margin:0 0 78px }
+      .yk-question { border-left:3px solid #94b5cf; padding:8px 0 8px 20px; margin:0 0 78px }
       .yk-question p {font-size:1.22rem; color:#193952; margin:0 0 14px; line-height:1.4}
       .yk-question p:only-child {margin: 0;}
       .yk-answers {display:flex;flex-wrap:wrap;gap:10px}
