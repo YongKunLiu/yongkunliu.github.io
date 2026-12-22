@@ -107,7 +107,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
   border-radius: 999px;
   background: #f3f6f8;
   color: #28465c;
-  font-size: 1rem;
+  font-size: .96rem;
   font-weight: 500;
   line-height: 1.4;
 }
