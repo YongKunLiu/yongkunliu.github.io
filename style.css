@@ -1,0 +1,123 @@
+/* Base */
+:root {
+  --blue: #245985;
+  --muted: #58697b;
+  --sans: system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: #fff;
+  color: #233041;
+  font: 1.125rem/1.65 "Source Serif 4", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 1080px; margin: auto; padding: 44px 44px 20px }
+a { color: var(--blue); text-underline-offset: 4px }
+a:focus-visible, summary:focus-visible { outline: 2px solid #3475ad; outline-offset: 4px }
+h1, h2, h3, p { margin: 0 0 .8em }
+strong, .label { font-weight: 600 }
+section { margin-top: 42px; padding-top: 30px; border-top: 1px solid #dde6ef }
+h2 { color: #1e3954; font-size: 1.8rem; line-height: 1.2; font-weight: 600 }
+footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem }
+
+/* Profile */
+.profile { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px }
+.profile img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: 4px }
+.name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin: 0;
+  color: #193952;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.name-row [lang="zh-CN"] {
+  font: 400 1.2rem/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
+  color: #64748b;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.pronunciation { margin: 4px 0 8px; font-size: 1.1rem; color: #64748b; line-height: 1.5 }
+.position { color: var(--blue); margin-bottom: 16px; line-height: 1.5 }
+.bio { margin: 0; line-height: 1.75 }
+
+/* Keywords and links */
+.research-tags, .social, .status { font-family: var(--sans) }
+.research-tags, .social { display: flex; flex-wrap: wrap }
+.research-tags { list-style: none; gap: 8px; padding: 0; margin: 16px 0 0 }
+.research-tags li {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f3f6f8;
+  color: #28465c;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.social { gap: 4px 22px; margin-top: 12px }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  font-size: .96rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.social svg { width: 20px; height: 20px; padding: 1px }
+.social a:hover { text-decoration: underline }
+
+/* Research */
+.group { font-size: 1.25rem; font-weight: 500; color: var(--muted); margin: 26px 0 4px }
+article { padding: 24px 0 }
+article + article { border-top: 1px solid #e8edf2 }
+summary { position: relative; padding-right: 32px; list-style: none; cursor: pointer }
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 0;
+  color: var(--blue);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+details[open] summary::after { content: "−" }
+.title { display: block; font-size: 1.2rem; font-weight: 600; line-height: 1.5; color: #3d5a76 }
+summary:hover .title { color: var(--blue) }
+.meta { display: block; color: var(--muted); font-size: 1.05rem; margin-top: 5px }
+.status {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 9px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  color: #37658e;
+  background: #edf4fa;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+details > p { max-width: 78ch; margin: 14px 0 0; line-height: 1.75 }
+details ul { margin: 6px 0 0; padding-left: 1.3em }
+
+/* Small screens */
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem }
+  .wrap { padding: 30px 20px }
+  .profile { display: block }
+  .profile img { float: left; width: 76px; height: 76px; margin: 0 16px 14px 0 }
+  .name-row { font-size: clamp(1.42rem, 5.6vw, 1.9rem); gap: 3px 10px; padding-top: 5px }
+  .name-row [lang="zh-CN"], .pronunciation { font-size: 1rem }
+  .position { clear: both; padding-top: 6px; margin-bottom: 14px }
+  .research-tags { gap: 6px }
+  .research-tags li { padding: 5px 10px }
+  .social { gap: 4px 16px }
+  article { padding: 20px 0 }
+  .title { font-size: 1.1rem }
+  section { margin-top: 28px; padding-top: 22px }
+}
