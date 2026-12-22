@@ -82,11 +82,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 /* Keywords and links */
 
-.status {
-  font-family: var(--sans);
-}
-
-.research-tags, .social {
+.research-tags, .social, .status {
   font-family: "Source Serif 4", Georgia, serif;
 }
 
@@ -172,7 +168,7 @@ summary:hover .title { color: var(--blue) }
   border-radius: 5px;
   color: #37658e;
   background: #edf4fa;
-  font-size: .875rem;
+  font-size: .9rem;
   font-weight: 500;
   line-height: 1.5;
 }
