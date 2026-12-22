@@ -46,19 +46,35 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 .bio { margin: 0; line-height: 1.75 }
 
 /* Keywords and links */
-.research-tags, .social, .status { font-family: var(--sans) }
-.research-tags, .social { display: flex; flex-wrap: wrap }
-.research-tags { list-style: none; gap: 8px; padding: 0; margin: 16px 0 0 }
+
+.research-tags, .social, .status {
+  font-family: var(--sans);
+}
+
+.research-tags, .social {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.research-tags {
+  list-style: none;
+  gap: 10px;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
 .research-tags li {
-  padding: 6px 13px;
+  padding: 7px 15px;
   border-radius: 999px;
   background: #f3f6f8;
   color: #28465c;
-  font-size: .875rem;
+  font-size: .9375rem;
   font-weight: 500;
   line-height: 1.4;
 }
+
 .social { gap: 4px 22px; margin-top: 12px }
+
 .social a {
   display: inline-flex;
   align-items: center;
@@ -68,8 +84,16 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
   font-weight: 500;
   text-decoration: none;
 }
-.social svg { width: 20px; height: 20px; padding: 1px }
-.social a:hover { text-decoration: underline }
+
+.social svg {
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+}
+
+.social a:hover {
+  text-decoration: underline;
+}
 
 /* Research */
 .group { font-size: 1.25rem; font-weight: 500; color: var(--muted); margin: 26px 0 4px }
