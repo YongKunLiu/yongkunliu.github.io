@@ -25,8 +25,11 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 .profile { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 36px }
 .profile img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-top: 4px }
 /* English Name */
-
 .name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
   margin: 0;
   color: #193952;
   font-size: 2.25rem;
@@ -34,28 +37,18 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
   line-height: 1.2;
 }
 
-/* Chinese Name and Pronunciation */
-
-.pronunciation {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 5px 0 12px;
-  font-size: 1.1rem;
-  font-weight: 400;
+.name-row [lang="zh-CN"] {
+  font: 400 1.4rem/1.4 "Noto Serif SC", "Songti SC", SimSun, serif;
   color: #64748b;
-  line-height: 1.5;
-}
-
-.pronunciation [lang="zh-CN"] {
-  font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
-  font-size: 1.1rem;
   letter-spacing: .04em;
   white-space: nowrap;
 }
 
-.separator {
-  color: #94a3b8;
+.pronunciation {
+  margin: 4px 0 8px;
+  font-size: 1.2rem;
+  color: #64748b;
+  line-height: 1.5;
 }
 .position { color: var(--blue); margin-bottom: 16px; line-height: 1.5 }
 .bio { margin: 0; line-height: 1.75 }
