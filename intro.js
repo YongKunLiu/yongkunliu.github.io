@@ -162,7 +162,7 @@
       const focus = ask.contains(document.activeElement);
       if (playReply) {
         answers.remove();
-        question.textContent = 'Not really...';
+        question.textContent = 'Not really...😉';
         if (focus) {
           question.setAttribute('tabindex','-1');
           question.focus({preventScroll:true});
