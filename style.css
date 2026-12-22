@@ -64,11 +64,11 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 }
 
 .research-tags li {
-  padding: 7px 15px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: #f3f6f8;
   color: #28465c;
-  font-size: .9375rem;
+  font-size: .9rem;
   font-weight: 500;
   line-height: 1.4;
 }
