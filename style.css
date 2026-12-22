@@ -82,11 +82,11 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 /* Keywords and links */
 
-.social, .status {
+.status {
   font-family: var(--sans);
 }
 
-.research-tags {
+.research-tags, .social {
   font-family: "Source Serif 4", Georgia, serif;
 }
 
