@@ -124,10 +124,21 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
   width: 20px;
   height: 20px;
   padding: 1px;
+  transition: transform .25s ease;
+}
+
+.social a {
+  transition: color .25s ease;
 }
 
 .social a:hover {
+  color: #3973a5;
   text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.social a:hover svg {
+  transform: translateY(-2px);
 }
 
 /* Research */
