@@ -172,7 +172,7 @@ summary:hover .title { color: var(--blue) }
   font-weight: 500;
   line-height: 1.5;
 }
-details > p { max-width: none; margin: 14px 0 0; line-height: 1.75; padding-right: 32px }
+details > p { max-width: none; margin: 16px 0 0; line-height: 1.75; padding-right: 32px； color: #374554; }
 details ul { margin: 6px 0 0; padding-left: 1.3em }
 
 /* ========================================
