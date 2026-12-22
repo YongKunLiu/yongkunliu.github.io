@@ -23,7 +23,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 /* Profile */
 .profile { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 36px }
-.profile img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-top: 4px }
+.profile img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-top: 8px }
 /* English Name */
 .name-row {
   display: flex;
