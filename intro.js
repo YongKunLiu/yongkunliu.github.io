@@ -40,6 +40,7 @@
         border-radius:24px; box-shadow:0 2px 12px #19395212 }
       .yk-question { border-left:3px solid #94b5cf; padding:4px 0 5px 20px; margin:0 0 78px }
       .yk-question p {font-size:1.22rem; color:#193952; margin:0 0 14px; line-height:1.4}
+      .yk-question p:only-child {margin: 0;}
       .yk-answers {display:flex;flex-wrap:wrap;gap:10px}
       .yk-answers button { padding:8px 19px; min-height:44px; border:1px solid #b6ccde;
         border-radius:9px; background:#f4f8fc; transition:background .2s,color .2s }
