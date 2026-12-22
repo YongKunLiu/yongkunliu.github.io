@@ -182,7 +182,7 @@
       block.classList.remove('yk-wait');
       Array.from(block.children).forEach((el,i)=>show(el,i*step,420));
       const lastItemEnd = Math.max(0, block.children.length - 1) * step + 420;
-      await pause(lastItemEnd + 3000);
+      await pause(lastItemEnd + 1500);
       if(done) return;
       await play(cue,[{opacity:1,height:cue.offsetHeight+'px'},{opacity:0,height:'0px',paddingTop:'0px'}],550,0,'both');
       if (!done) cue.remove();
