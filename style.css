@@ -22,7 +22,7 @@ h2 { color: #1e3954; font-size: 1.8rem; line-height: 1.2; font-weight: 600 }
 footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem }
 
 /* Profile */
-.profile { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 36px }
+.profile { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px }
 .profile img {
   width: 160px;
   height: 160px;
@@ -479,4 +479,14 @@ details[open] summary::after {
     transform: none;
   }
 
+}
+
+/* Unify Keywords and Social Links */
+
+.research-tags li,
+.social a {
+  font-family: var(--sans);
+  font-size: .925rem;
+  font-weight: 500;
+  line-height: 1.5;
 }
