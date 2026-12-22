@@ -237,3 +237,111 @@ details ul { margin: 6px 0 0; padding-left: 1.3em }
   }
   summary:is(:hover, :focus-visible)::after { scale: 1 }
 }
+
+/* ========================================
+   Profile Entrance Animation
+   ======================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Main fade-up animation */
+
+  @keyframes profileFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Profile photo animation */
+
+  @keyframes photoReveal {
+    from {
+      opacity: 0;
+      transform: scale(.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Simple fade animation */
+
+  @keyframes profileFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Profile photo */
+
+  .profile img {
+    animation: photoReveal .7s ease-out backwards;
+  }
+
+  /* English and Chinese names */
+
+  .name-row {
+    animation: profileFadeUp .6s
+               cubic-bezier(.22, 1, .36, 1)
+               .05s backwards;
+  }
+
+  /* Pronunciation */
+
+  .pronunciation {
+    animation: profileFade .55s ease
+               .12s backwards;
+  }
+
+  /* Self-introduction */
+
+  .bio {
+    animation: profileFadeUp .6s
+               cubic-bezier(.22, 1, .36, 1)
+               .2s backwards;
+  }
+
+  /* Research keywords */
+
+  .research-tags li {
+    animation: profileFadeUp .5s
+               cubic-bezier(.22, 1, .36, 1)
+               backwards;
+  }
+
+  .research-tags li:nth-child(1) {
+    animation-delay: .30s;
+  }
+
+  .research-tags li:nth-child(2) {
+    animation-delay: .36s;
+  }
+
+  .research-tags li:nth-child(3) {
+    animation-delay: .42s;
+  }
+
+  .research-tags li:nth-child(4) {
+    animation-delay: .48s;
+  }
+
+  /* Social links */
+
+  .social {
+    animation: profileFade .6s ease
+               .45s backwards;
+  }
+
+}
