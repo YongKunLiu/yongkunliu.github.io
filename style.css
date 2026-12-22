@@ -22,8 +22,8 @@ h2 { color: #1e3954; font-size: 1.8rem; line-height: 1.2; font-weight: 600 }
 footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem }
 
 /* Profile */
-.profile { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 32px }
-.profile img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-top: 4px }
+.profile { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 32px }
+.profile img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-top: 4px }
 .name-row {
   display: flex;
   flex-wrap: wrap;
