@@ -82,8 +82,12 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 /* Keywords and links */
 
-.research-tags, .social, .status {
+.social, .status {
   font-family: var(--sans);
+}
+
+.research-tags {
+  font-family: "Source Serif 4", Georgia, serif;
 }
 
 .research-tags, .social {
@@ -103,7 +107,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
   border-radius: 999px;
   background: #f3f6f8;
   color: #28465c;
-  font-size: .9rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -481,12 +485,3 @@ details[open] summary::after {
 
 }
 
-/* Unify Keywords and Social Links */
-
-.research-tags li,
-.social a {
-  font-family: var(--sans);
-  font-size: .925rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
