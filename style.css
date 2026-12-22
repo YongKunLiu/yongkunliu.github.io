@@ -97,7 +97,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 .research-tags {
   list-style: none;
-  gap: 10px;
+  gap: 12px;
   padding: 0;
   margin: 16px 0 0;
 }
