@@ -20,7 +20,7 @@ section { margin-top:42px; padding-top:30px; border-top:1px solid var(--line) }
 h2 { font-size:1.75rem }
 .group { font-size:1.15rem; color:var(--muted); margin:26px 0 4px }
 summary::-webkit-details-marker { display:none }
-.title { display:block; line-height:1.45; color:#263f59; font-size:1.16rem }
+.title { display:block; line-height:1.45; color:#3d5a76; font-size:1.16rem }
 summary:hover .title { color:var(--blue) }
 .status { display:inline-block; padding:3px 10px; margin:7px 0 2px; background:#edf5fc; color:#325d85; border-radius:5px; font-size:.92rem; font-weight:600 }
 .meta,footer { color:var(--muted); font-size:1rem }
