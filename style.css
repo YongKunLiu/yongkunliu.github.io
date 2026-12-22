@@ -23,7 +23,34 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 1rem
 
 /* Profile */
 .profile { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 36px }
-.profile img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-top: 8px }
+.profile img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 8px;
+
+  /* Subtle border */
+  padding: 4px;
+  background: #ffffff;
+  border: 2px solid #dce7f0;
+
+  /* Soft shadow */
+  box-shadow: 0 3px 12px rgba(36, 89, 133, 0.06);
+
+  /* Smooth animation */
+  transition: transform .3s ease,
+              border-color .3s ease,
+              box-shadow .3s ease;
+}
+
+/* Hover effect */
+
+.profile img:hover {
+  transform: scale(1.035);
+  border-color: #b8cfe3;
+  box-shadow: 0 5px 18px rgba(36, 89, 133, 0.12);
+}
 /* English Name */
 .name-row {
   display: flex;
