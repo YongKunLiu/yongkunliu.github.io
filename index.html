@@ -248,7 +248,31 @@ section{margin:0;border:0;padding:0}
 .bar{margin-bottom:20px}
 .bar h2{margin:0}
 .small{font:500 var(--button-text)/1.5 var(--serif);color:#325d85;text-decoration:underline;text-underline-offset:4px}
-#panel,#contact .contact-info,#teaching p{background:linear-gradient(112deg,#eef5fb,#fafcfe);padding:clamp(20px,4vw,36px);border:1px solid #dce8f1;border-radius:16px}
+/* Shared card style */
+#panel,
+#contact .contact-info,
+#teaching p {
+  background:
+    radial-gradient(
+      ellipse at 95% 10%,
+      rgba(190, 218, 243, .35),
+      transparent 55%
+    ),
+    linear-gradient(
+      115deg,
+      #edf5fd 0%,
+      #f7fafd 55%,
+      #ffffff 100%
+    );
+
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid #dbe8f3;
+  border-radius: 20px;
+
+  box-shadow:
+    0 6px 22px rgba(37,76,112,.055),
+    0 1px 3px rgba(37,76,112,.025);
+}
 #panel h3{font-size:clamp(1.3rem,3vw,1.58rem);line-height:1.32;color:#193952;margin:6px 0 10px;font-weight:500;max-width:none}
 #panel p{color:#445e74;margin:0;max-width:none}
 .kicker{text-transform:uppercase;letter-spacing:1.6px;font-size:11px;font-weight:650;color:#466988}
@@ -451,27 +475,6 @@ html.interactive .fallback-links{display:none}
 #back-top:is(:hover,:focus-visible){background:var(--blue);color:white}
 @media(prefers-reduced-motion:no-preference){#back-top{transition:background .2s,color .2s,transform .2s}#back-top:hover{transform:translateY(-2px)}}
 /* Opening invitation only */
-#panel[data-intro="true"] {
-  padding: clamp(20px, 4vw, 40px);
-  border-radius: 20px;
-  border-color: #dbe8f3;
-
-  background:
-    radial-gradient(
-      ellipse at 95% 10%,
-      rgba(190, 218, 243, .35),
-      transparent 55%
-    ),
-    linear-gradient(
-      115deg,
-      #edf5fd 0%,
-      #f7fafd 55%,
-      #ffffff 100%
-    );
-
-  box-shadow: 0 6px 22px rgba(37,76,112,.055),
-              0 1px 3px rgba(37,76,112,.025);
-}
 #panel[data-intro="true"] h3{font-size:clamp(1.375rem,3vw,1.6875rem);margin:9px 0 10px}
 #panel[data-intro="true"] .kicker{display:flex;align-items:center;gap:10px}
 #panel[data-intro="true"] .kicker::before{
