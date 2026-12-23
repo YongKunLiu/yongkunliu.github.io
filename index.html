@@ -947,8 +947,8 @@ function intro(){
    ...shuffled(options.filter(c=>!fixedLast.has(c))),
    ...options.filter(c=>fixedLast.has(c))
  ]);
- card('A little choice experiment','May I borrow your intuition?','I’ll bring the data. You bring your best guesses.',[['Let’s find out →',()=>ask(order[0]),'main'],['Is it preregistered?',()=>{
- card('','I like how you think. 😉','',[]);timer=setTimeout(()=>ask(order[0]),1400)}]]);
+ card('A little choice experiment','May I borrow your intuition?','I’ll bring the data. You bring your best guesses. Let’s see where they agree.',[['Let’s find out →',()=>ask(order[0]),'main'],['Is it preregistered?',()=>{
+ card('','I like how you think. 😉','',[]);timer=setTimeout(()=>ask(order[0]),1600)}]]);
 }
 function ask(i,motion='forward'){
  // A direct paper link can bring a later question forward.
