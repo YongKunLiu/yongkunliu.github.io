@@ -936,7 +936,7 @@ function intro(){
    ...shuffled(options.filter(c=>!fixedLast.has(c))),
    ...options.filter(c=>fixedLast.has(c))
  ]);
- card('A little choice experiment','How well do you know consumer behavior?','I study it for a living. Let’s see how your intuition compares with the data.',[['Let’s find out →',()=>ask(order[0]),'main'],['Do I have a choice?',()=>{
+ card('A little choice experiment','Do you think like a consumer researcher?','Well, I am one. Let’s see how your intuition compares with the data.',[['Let’s find out →',()=>ask(order[0]),'main'],['Do I have a choice?',()=>{
  card('','Not really... 😉','',[]);timer=setTimeout(()=>ask(order[0]),1350)}]]);
 }
 function ask(i,motion='forward'){
