@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +40,7 @@ h2 { color: #1e3954; font-size: 1.8rem; line-height: 1.2; font-weight: 600 }
 footer {
   text-align: center;
   padding: 24px;
-  color: #718096;
+  color: #64748b;
   font-size: .875rem;
   font-weight: 400;
   line-height: 1.5;
@@ -218,7 +220,7 @@ details.closing > summary::after{transform:none;background-size:100% 2px,2px 100
   .contact-info { gap: 8px }
   .contact-item { align-items: flex-start }
   .contact-item svg { margin-top: 4px }
-  footer { font-size: .9rem; padding: 20px }
+  footer {padding: 20px }
 }
 
 /* Keep color and underline feedback without movement. */
@@ -502,6 +504,10 @@ html.interactive .fallback-links{display:none}
 @media(prefers-reduced-motion:no-preference){.real-photo{transition:opacity .38s ease-in-out}}
 #panel .result-thanks{margin:18px 0 0;color:var(--muted);font-size:1rem;font-style:italic;line-height:1.5}
 </style></head>
+  <script>
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
+</script>
 <body>
   <main class="wrap">
     <div class="fallback-links"><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div>
@@ -644,7 +650,7 @@ html.interactive .fallback-links{display:none}
     </section>
     <button id="back-top" hidden aria-label="Back to top" title="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
   </main>
-  <footer>&copy; 2026 Yongkun Liu</footer>
+  <footer>  &copy; <span id="year">2026</span> Yongkun Liu</footer>
   <div id="copy-note" role="status" aria-live="polite"></div>
 <script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
 const panel=$('#panel'), articles=all('#research article');
