@@ -985,10 +985,6 @@ function results(restored=false){
    list.append(row);
  });
  panel.querySelector('.actions').before(list);
- const thanks=document.createElement('p');
- thanks.className='result-thanks';
- thanks.textContent='Thanks for lending me your intuition.';
- panel.children[0].append(thanks);
  if(!restored)showCard();
 }
 const buttons=[];
