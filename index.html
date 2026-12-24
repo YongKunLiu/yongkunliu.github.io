@@ -510,7 +510,6 @@ html.interactive .fallback-links{display:none}
 .real-photo{opacity:0}
 .portrait[aria-pressed="true"] .real-photo{opacity:1}
 @media(prefers-reduced-motion:no-preference){.real-photo{transition:opacity .38s ease-in-out}}
-#panel .result-thanks{margin:18px 0 0;color:var(--muted);font-size:1rem;font-style:italic;line-height:1.5}
 #education h3{font-size:1.2rem;font-weight:600;color:#28465c;margin:0 0 12px}
 #education dl{gap:9px}
 #education dl>div{display:grid;grid-template-columns:6rem 1fr;gap:14px}
@@ -980,7 +979,7 @@ let progress=null;
 const answers=Array(quiz.length).fill(null);
 const resultFeedback=[
  'This calls for a follow-up study. Are you available?',
- 'One point of agreement. A promising start.',
+ 'We agree on one thing. Let’s build on that.',
  'A perfect split. Clearly, we need more data.',
  'So close. Shall we blame sampling error?',
  'I should have consulted you before running all those experiments.'
@@ -1007,7 +1006,7 @@ function results(restored=false){
  const score=answers.filter((a,i)=>a===quiz[i].correctAnswer).length;
  progress={results:true};
  const perfect=score===4 && quiz.length===4;
- card(perfect?'Statistically impressive':'Your results','Your intuition matched our findings '+score+' out of '+quiz.length+' times.',
+ card(perfect?'A perfect score':'Your results','Your intuition matched our findings '+score+' out of '+quiz.length+' times.',
       quiz.length===4?resultFeedback[score]:'Here’s how your choices compared with the findings.',
       [['See all papers →',()=>go('research','All'),'main'],['Play again',restart]],quiz.length,'results');
  const list=document.createElement('ol');
