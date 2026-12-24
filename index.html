@@ -1018,7 +1018,7 @@ function intro(){
    ...shuffled(options.filter(c=>!fixedLast.has(c))),
    ...options.filter(c=>fixedLast.has(c))
  ]);
- card('A little choice experiment','May I borrow your intuition?','I’ll bring my findings. You bring your best guesses. Let’s see if we agree.',[['Let’s find out →',()=>ask(order[0]),'main'],['Is it preregistered?',()=>{
+ card('A little choice experiment','Think you can predict what we found?','It took us a few years to find out. What’s your best guess?',[['Let’s find out →',()=>ask(order[0]),'main'],['Should I preregister first?',()=>{
  card('','I like how you think. 😉','',[]);timer=setTimeout(()=>ask(order[0]),1600)}]]);
 }
 function ask(i,motion='forward'){
