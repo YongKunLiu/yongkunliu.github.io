@@ -1019,7 +1019,7 @@ function intro(){
    ...options.filter(c=>fixedLast.has(c))
  ]);
  card('A little choice experiment','Think you can predict what we found?','It took us a few years to find out. What’s your best guess?',[['Let’s find out →',()=>ask(order[0]),'main'],['Should I preregister first?',()=>{
- card('','I like how you think. 😉','',[]);timer=setTimeout(()=>ask(order[0]),1600)}]]);
+ card('','Let’s keep this exploratory. 😉','',[]);timer=setTimeout(()=>ask(order[0]),1600)}]]);
 }
 function ask(i,motion='forward'){
  // A direct paper link can bring a later question forward.
